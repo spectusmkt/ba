@@ -3,6 +3,8 @@
 Página estática (HTML + CSS + um pouco de JS, sem build).
 
 - `index.html` — a página completa
+- `desconto/` — versão de remarketing a R$ 197
+- `especial/` — versão de remarketing a R$ 247 (âncora R$ 547), com faixa de desconto rolando no topo
 - `assets/` — imagens e vídeos usados na página
 
 Para publicar, basta enviar `index.html` e a pasta `assets/` para qualquer hospedagem estática
@@ -10,4 +12,5 @@ Para publicar, basta enviar `index.html` e a pasta `assets/` para qualquer hospe
 
 Links importantes dentro da página:
 - Checkout Hotmart: `https://pay.hotmart.com/A106662648N?off=f3mge47q`
+- Checkout `/especial`: `https://pay.hotmart.com/A106662648N?off=iovcrsa4`
 - WhatsApp: `https://wa.me/5545999047519`
