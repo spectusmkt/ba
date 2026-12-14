@@ -4,7 +4,7 @@ Página estática (HTML + CSS + um pouco de JS, sem build).
 
 - `index.html` — a página completa
 - `desconto/` — versão de remarketing a R$ 197
-- `especial/` — versão de remarketing a R$ 247 (âncora R$ 547), com faixa de desconto rolando no topo
+- `especial/` — versão de remarketing a R$ 247 (âncora R$ 597), com faixa de desconto rolando no topo
 - `assets/` — imagens e vídeos usados na página
 
 Para publicar, basta enviar `index.html` e a pasta `assets/` para qualquer hospedagem estática
