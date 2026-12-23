@@ -305,8 +305,6 @@ details[open] .chev{transform:rotate(180deg)}
 .vsl-hero{background:linear-gradient(180deg,var(--rose-50) 0%,#fff 100%);padding-block:clamp(20px,4vw,48px) clamp(28px,5vw,64px)}
 .vsl-box{width:100%;max-width:400px;margin:0 auto}
 .vsl-box vturb-smartplayer{display:block;width:100%}
-.vsl-placeholder{aspect-ratio:9/16;display:grid;place-content:center;text-align:center;gap:6px;border:2px dashed var(--rose);border-radius:var(--r-lg);color:var(--rose);font-weight:700;background:#fff}
-.vsl-placeholder small{font-weight:500;color:var(--muted)}
 .fechada .esconder{display:none!important}
 </style>
   
@@ -349,8 +347,9 @@ details[open] .chev{transform:rotate(180deg)}
   <div class="wrap">
     <h1 class="sr-only">Ballet para Mulheres: aprenda ballet de verdade, sem sair de casa</h1>
     <div class="vsl-box">
-      <!-- COLE AQUI O CÓDIGO DO VTURB (a tag vturb-smartplayer e o script dela) e apague o bloco "vsl-placeholder" abaixo -->
-      <div class="vsl-placeholder">Espaço da VSL<br><small>(código do VTurb entra aqui)</small></div>
+      <!-- Player do VTurb (VSL Ballet para Mulheres) -->
+      <vturb-smartplayer id="vid-6b2beaadca0c13fde8bf0be6" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 166.66666666666669% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+      <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/7e395a31-e4a9-4c53-afc2-73fe632d12f7/players/6b2beaadca0c13fde8bf0be6/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
   </div>
 </section>
@@ -665,11 +664,11 @@ details[open] .chev{transform:rotate(180deg)}
 <script>
 // ===== Página fechada: o resto da página abre no minuto em que o preço é falado na VSL =====
 // Ajuste SEGUNDOS_PITCH para o segundo exato do pitch (ex.: 12 min 30 s = 750).
-// Enquanto for 0 (ou sem o player do VTurb na página), a página fica aberta.
+// Se for 0 (ou se o player do VTurb não estiver na página), a página fica aberta.
 // Para ver a página inteira sem esperar o vídeo, abra com ?abrir=1 no fim do endereço.
 // Quem já chegou no pitch uma vez vê a página aberta nas próximas visitas.
 (function(){
-  var SEGUNDOS_PITCH=0;
+  var SEGUNDOS_PITCH=125; // estimativa (~2:05) pela copy; confirmar o segundo exato do preço no VTurb
   var KEY='bpm_vsl_aberta';
   var body=document.body;
   function abrir(){body.classList.remove('fechada');try{localStorage.setItem(KEY,'1');}catch(e){}}
@@ -683,8 +682,11 @@ details[open] .chev{transform:rotate(180deg)}
     }
   });
   // 2) Plano B: acompanha o tempo do vídeo e abre a página no pitch
+  // 3) Segurança: se o player não carregar em 20 s, abre a página para não travar a compra
+  var inicio=Date.now();
   var timer=setInterval(function(){
     var v=player.querySelector('video')||(player.shadowRoot&&player.shadowRoot.querySelector('video'));
+    if(!v&&Date.now()-inicio>20000){body.classList.remove('fechada');clearInterval(timer);return;}
     if(v&&v.currentTime>=SEGUNDOS_PITCH){abrir();clearInterval(timer);}
     var el=document.querySelector('.esconder');
     if(el&&el.style.display&&el.style.display!=='none'){abrir();clearInterval(timer);}
