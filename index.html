@@ -298,6 +298,12 @@ details[open] .chev{transform:rotate(180deg)}
 @media (max-width:760px){.foot .wrap{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== página principal: hero com a VSL, página aberta desde o início ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vsl-hero{background:linear-gradient(180deg,var(--rose-50) 0%,#fff 100%);padding-block:clamp(20px,4vw,48px) clamp(28px,5vw,64px)}
+.vsl-box{width:100%;max-width:400px;margin:0 auto}
+.vsl-box vturb-smartplayer{display:block;width:100%}
 </style>
   
   <script type="text/javascript">
@@ -334,24 +340,20 @@ details[open] .chev{transform:rotate(180deg)}
 
 <main>
 
-<!-- HERO -->
-<section class="hero band" aria-labelledby="titulo">
+<!-- HERO: VSL (a headline é testada como imagem dentro do VTurb) -->
+<section class="vsl-hero band" aria-label="Vídeo de apresentação">
   <div class="wrap">
-    <h1 id="titulo"><span class="hl">Definição muscular</span>, melhora da postura, força e <span class="hl">consciência corporal</span>, com a leveza e o prazer de dançar.</h1>
-    <div class="hero-media">
-      <div class="video-card">
-        <video src="assets/hero-lu.mp4" poster="assets/hero-lu-poster.jpg" autoplay muted loop playsinline aria-label="Trechos de aula com a Prof.ª Luciane Lazzari"></video>
-      </div>
-      <div class="float f1"><span class="ic"><svg><use href="#i-users"/></svg></span><span><strong>+4.000 alunas</strong>formadas pela professora</span></div>
-      <div class="float f2"><span class="stars" aria-hidden="true">★★★★★</span><span><strong>Do zero ao intermediário</strong></span></div>
+    <h1 class="sr-only">Ballet para Mulheres: aprenda ballet de verdade, sem sair de casa</h1>
+    <div class="vsl-box">
+      <!-- Player do VTurb (VSL Ballet para Mulheres) -->
+      <vturb-smartplayer id="vid-6b2beaadca0c13fde8bf0be6" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 166.66666666666669% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+      <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/7e395a31-e4a9-4c53-afc2-73fe632d12f7/players/6b2beaadca0c13fde8bf0be6/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
-    <p class="sub">Aprenda Ballet de verdade, do iniciante ao intermediário, <strong>sem sair de casa</strong>, com método profissional.</p>
-    <p class="audience"><svg><use href="#i-heart"/></svg><span>Para <strong>mulheres, a partir de 14 anos</strong>, que sempre sonharam em dançar — e estão prontas para começar.</span></p>
   </div>
 </section>
 
 <!-- VOCÊ SE RECONHECE -->
-<section class="recog soft section band" aria-labelledby="reconhece">
+<section class="esconder recog soft section band" aria-labelledby="reconhece">
   <div class="wrap">
     <figure>
       <img src="assets/reconhece.avif" alt="Duas mulheres praticando ballet na barra em um estúdio iluminado" width="420" height="464" loading="lazy">
@@ -373,7 +375,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- POR QUE O BALLET -->
-<section class="section band" aria-labelledby="porque">
+<section class="esconder section band" aria-labelledby="porque">
   <div class="wrap">
     <div class="center-head">
       <span class="pill">Por que o ballet</span>
@@ -390,7 +392,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- DEPOIMENTOS -->
-<section class="soft section band" aria-labelledby="dizendo">
+<section class="esconder soft section band" aria-labelledby="dizendo">
   <div class="wrap">
     <div class="center-head">
       <h2 id="dizendo">Veja o que mulheres como você estão <span class="hl">dizendo</span>.</h2>
@@ -421,7 +423,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- CONTEÚDO + MÓDULOS -->
-<section class="dark section band" aria-labelledby="universo">
+<section class="esconder dark section band" aria-labelledby="universo">
   <div class="wrap">
     <div class="center-head">
       <span class="pill">Conteúdo</span>
@@ -472,7 +474,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- PROFESSORA -->
-<section class="teacher soft section band" aria-labelledby="prof">
+<section class="esconder teacher soft section band" aria-labelledby="prof">
   <div class="wrap">
     <div class="video-card"><video data-src="assets/teacher.mp4" poster="assets/teacher-poster.jpg" muted loop playsinline preload="none" aria-label="Prof.ª Luciane Lazzari dando aula no estúdio"></video></div>
     <div class="teacher-head">
@@ -499,7 +501,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- OFERTA -->
-<section id="oferta" class="offer band" aria-labelledby="comece">
+<section id="oferta" class="esconder offer band" aria-labelledby="comece">
   <div class="wrap">
     <h2 id="comece">Comece <span class="hl">Agora!</span></h2>
     <div class="price-card">
@@ -522,7 +524,7 @@ details[open] .chev{transform:rotate(180deg)}
 </section>
 
 <!-- FAQ -->
-<section class="section band" aria-labelledby="faq">
+<section class="esconder section band" aria-labelledby="faq">
   <div class="wrap">
     <div class="center-head">
       <h2 id="faq">Dúvidas <span class="hl">frequentes</span></h2>
@@ -542,7 +544,7 @@ details[open] .chev{transform:rotate(180deg)}
 
 </main>
 
-<footer class="foot dark band">
+<footer class="esconder foot dark band">
   <div class="wrap">
     <div class="col">
       <small>Criado por</small>
